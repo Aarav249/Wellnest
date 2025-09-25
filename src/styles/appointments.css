@@ -1,0 +1,234 @@
+/* src/styles/appointments.css */
+/* Modern Appointment Styling */
+
+:root {
+  --appt-surface: #fff;
+  --appt-accent: #3f66ff;
+  --appt-accent-2: #7aa0ff;
+  --appt-danger: #ff4d4f;
+  --appt-muted: #6b7280;
+  --appt-radius: 14px;
+  --appt-shadow: 0 12px 28px rgba(12, 18, 35, 0.08);
+  --appt-transition: 250ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* panel */
+.appt-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 12px 0;
+  box-sizing: border-box;
+}
+
+/* card */
+.appt-card {
+  background: var(--appt-surface);
+  border-radius: var(--appt-radius);
+  padding: 20px;
+  box-shadow: var(--appt-shadow);
+  border: 1px solid rgba(12,18,35,0.06);
+  transition: transform var(--appt-transition), box-shadow var(--appt-transition);
+}
+
+.appt-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(12,18,35,0.1);
+}
+
+.appt-card h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0b1220;
+}
+
+/* form */
+.appt-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.appt-form input,
+.appt-form select,
+.appt-form textarea {
+  flex: 1 1 200px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(12,18,35,0.08);
+  font-size: 14px;
+  box-sizing: border-box;
+  resize: none;
+}
+
+.appt-form textarea {
+  flex-basis: 100%;
+  min-height: 60px;
+}
+
+.appt-btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: transform var(--appt-transition), box-shadow var(--appt-transition);
+}
+
+.appt-btn.primary {
+  background: linear-gradient(90deg, var(--appt-accent), var(--appt-accent-2));
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(63, 102, 255, 0.15);
+}
+
+.appt-btn.danger {
+  background: var(--appt-danger);
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(255, 77, 79, 0.15);
+}
+
+.appt-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(12,18,35,0.12);
+}
+
+/* list */
+.appt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.appt-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border: 1px solid rgba(12,18,35,0.06);
+  transition: transform var(--appt-transition), box-shadow var(--appt-transition);
+}
+
+.appt-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(12,18,35,0.08);
+}
+
+.appt-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.appt-time {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--appt-accent);
+}
+
+.appt-meta {
+  font-size: 13px;
+  color: var(--appt-muted);
+}
+
+.appt-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.no-appts {
+  color: var(--appt-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  .appt-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .appt-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* Quick-pick slot buttons */
+.slot-compact {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.slot-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff, var(--appt-accent-2));
+  border: 1px solid rgba(12,18,35,0.06);
+  color: #0b1220;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform var(--appt-transition), box-shadow var(--appt-transition), background var(--appt-transition);
+}
+
+.slot-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(63,102,255,0.12);
+  background: linear-gradient(90deg, var(--appt-accent), var(--appt-accent-2));
+  color: #fff;
+}
+
+.slot-more {
+  background: transparent;
+  border: 1px dashed rgba(12,18,35,0.08);
+  color: var(--appt-accent);
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* prescriptionReports styles */
+.doc-page { padding: 8px 4px; }
+.upload-row { margin: 12px 0; display:flex; gap:12px; align-items:center; }
+.file-input { display: inline-flex; align-items:center; gap:10px; padding: 8px 14px; border-radius: 12px; background: linear-gradient(90deg,#f7f9ff,#ffffff); border: 1px solid rgba(12,18,35,0.06); cursor: pointer; box-shadow: 0 6px 18px rgba(12,18,35,0.04); font-weight:700; }
+.file-input input { display: none; }
+.reports-list ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 14px; }
+.report-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: linear-gradient(180deg,#fff,#fbfdff); border: 1px solid rgba(12,18,35,0.06); box-shadow: 0 10px 30px rgba(12,18,35,0.04); }
+.report-thumb { width: 72px; height: 72px; border-radius: 8px; background: linear-gradient(180deg,#f4f7ff,#fff); display:flex; align-items:center; justify-content:center; overflow:hidden; border:1px solid rgba(12,18,35,0.04); }
+.report-thumb img { max-width:100%; max-height:100%; object-fit:cover; }
+.report-meta { display: flex; flex-direction: column; gap: 6px; flex:1; }
+.report-name { font-weight:800; color:#0b1220; }
+.report-meta .muted { color:var(--appt-muted); font-size:13px; }
+.report-actions { display: flex; gap: 8px; align-items:center; }
+.report-actions .appt-btn { padding:8px 10px; border-radius:10px; font-weight:700; font-size:13px; }
+.report-actions .appt-btn:hover{ transform:none; }
+.report-modal { position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; background: rgba(2,6,23,0.5); z-index: 60; }
+.report-modal-inner { background: #fff; border-radius: 12px; width: 96%; max-width: 1100px; padding: 16px; box-shadow: 0 30px 80px rgba(12,18,35,0.12); }
+.report-modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; }
+.report-modal-body { max-height: 72vh; overflow:auto; display:flex; justify-content:center; align-items:center; }
+.report-modal-body iframe, .report-modal-body img { width:100%; height:72vh; border-radius:8px; }
+
+@media (max-width:720px){
+  .reports-list ul{ grid-template-columns: 1fr; }
+  .report-modal-body iframe, .report-modal-body img{ height:60vh; }
+}
+
+/* Read-only visuals */
+.doc-page.readonly .file-input,
+.doc-page.readonly .appt-btn.primary,
+.doc-page.readonly .appt-btn.danger {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.doc-page.readonly .report-row { filter: none; }
+.doc-page.readonly .muted.small { font-size: 12px; color: var(--appt-muted); }
